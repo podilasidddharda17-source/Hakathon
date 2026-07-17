@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Guard - Real Time Incidents</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header">🚨 Civic Guard - Incident Panel</div>
+
+<div class="dashboard-shell">
+    <aside class="sidebar">
+        <h3>Menu</h3>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="live incident.html" class="active">🚨 Incidents</a>
+        <a href="gps.html">📍 Live GPS</a>
+        <a href="upload.html">📤 Upload</a>
+        <a href="profile.html">👤 Profile</a>
+    </aside>
+
+    <main class="main-panel">
+        <div class="container" style="max-width:100%;padding:0;">
+            <div class="upload-box">
+                <h2>Report Crime / Incident</h2>
+
+                <textarea id="description" placeholder="Describe the incident..."></textarea>
+
+                <label class="upload-area">
+                    <span class="upload-btn">
+                        📷📹 Upload Photo or Video
+                        <input type="file" id="media" accept="image/*,video/*">
+                    </span>
+                </label>
+
+                <button onclick="reportIncident()">Submit Incident</button>
+            </div>
+
+            <div class="emergency-grid">
+                <div class="emergency-card">
+                    <h3>🚓 Traffic Police</h3>
+                    <p>Traffic violations and road safety</p>
+                    <a href="tel:1095">Call 1095</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>🚗 Road Accident</h3>
+                    <p>Immediate help for road accidents</p>
+                    <a href="tel:1073">Call 1073</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>🌀 Disaster Management</h3>
+                    <p>Floods, earthquakes, emergency response</p>
+                    <a href="tel:108">Call 108</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>🛣️ National Highway Emergency</h3>
+                    <p>Highway accident and rescue support</p>
+                    <a href="tel:1033">Call 1033</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>🏠 Domestic Violence</h3>
+                    <p>Immediate support and protection</p>
+                    <a href="tel:181">Call 181</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>👶 Child Helpline</h3>
+                    <p>Child protection and abuse reporting</p>
+                    <a href="tel:1098">Call 1098</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>🔥 Fire Emergency</h3>
+                    <p>Fire rescue and emergency response</p>
+                    <a href="tel:101">Call 101</a>
+                </div>
+                <div class="emergency-card">
+                    <h3>🛡️ Cyber Crime</h3>
+                    <p>Online fraud and cybercrime reporting</p>
+                    <a href="tel:1930">Call 1930</a>
+                </div>
+            </div>
+
+            <h2>Live Incident Reports</h2>
+            <div class="dashboard" id="dashboard"></div>
+        </div>
+    </main>
+</div>
+
+<script>
+
+function reportIncident(){
+
+    const fileInput = document.getElementById("media");
+    const file = fileInput.files[0];
+    const description = document.getElementById("description").value;
+
+    if(!file){
+        alert("Please upload a photo or video");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(function(position){
+
+        const lat = position.coords.latitude.toFixed(5);
+        const lng = position.coords.longitude.toFixed(5);
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const mediaURL = URL.createObjectURL(file);
+
+        let mediaElement = "";
+
+        if(file.type.startsWith("image")){
+            mediaElement = `<img src="${mediaURL}" alt="Incident">`;
+        }else{
+            mediaElement = `<video controls src="${mediaURL}"></video>`;
+        }
+
+        card.innerHTML = `
+            <h3>🚨 New Incident</h3>
+            <p>${description || "No description provided"}</p>
+            <p class="location">📍 ${lat}, ${lng}</p>
+            <p class="time">⏰ ${new Date().toLocaleString()}</p>
+            ${mediaElement}
+        `;
+
+        const dashboard = document.getElementById("dashboard");
+        dashboard.prepend(card);
+
+        // Clear form
+        document.getElementById("description").value = "";
+        fileInput.value = "";
+
+        alert("Incident reported successfully!");
+
+    }, function(){
+        alert("Location access denied");
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Guard - Report Incident</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">� Civic Guard - Upload</div>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <h3>Menu</h3>
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="live incident.html">🚨 Incidents</a>
+      <a href="gps.html">📍 Live GPS</a>
+      <a href="upload.html" class="active">📤 Upload</a>
+      <a href="profile.html">👤 Profile</a>
+    </aside>
+
+    <main class="main-panel">
+      <div class="container" style="max-width:100%;padding:0;">
+        <div class="upload-box">
+          <h2>Share an incident</h2>
+          <input type="file" id="media" accept="image/*,video/*">
+          <button onclick="uploadIncident()">Report Incident</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  async function uploadIncident() {
+      const file = document.getElementById("media").files[0];
+
+      if (!file) {
+          alert("Please choose a photo or video first.");
+          return;
+      }
+
+      const formData = new FormData();
+      formData.append("media", file);
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+          formData.append("lat", pos.coords.latitude);
+          formData.append("lng", pos.coords.longitude);
+
+          await fetch("http://localhost:3000/report", {
+              method: "POST",
+              body: formData
+          });
+
+          alert("Incident reported successfully");
+      }, () => {
+          alert("Location access denied. Please allow location access.");
+      });
+  }
+  </script>
+</body>
+</html>

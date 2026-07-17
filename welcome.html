@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Guide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f4c81,#1a73e8);
+}
+
+.welcome-card{
+width:1250px;
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.logo{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:#e8f1ff;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:45px;
+}
+
+h1{
+color:#0f4c81;
+margin-top:15px;
+}
+
+.subtitle{
+color:#666;
+margin-bottom:25px;
+}
+
+.mic-btn{
+width:120px;
+height:120px;
+border:none;
+border-radius:50%;
+background:linear-gradient(135deg,#1a73e8,#4f9cff);
+color:white;
+font-size:50px;
+cursor:pointer;
+margin:15px 0;
+box-shadow:0 8px 20px rgba(26,115,232,.4);
+}
+
+.speaker-btn{
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+background:#e8f1ff;
+font-size:25px;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+.voice-text{
+font-size:15px;
+color:#555;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.language-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-bottom:25px;
+}
+
+.language-btn{
+padding:15px;
+border:none;
+border-radius:12px;
+background:#f4f8fc;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.language-btn:hover{
+background:#1a73e8;
+color:white;
+}
+
+.continue-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#1a73e8;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.continue-btn:hover{
+background:#155bc7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="welcome-card">
+
+<div class="logo">🏛️</div>
+
+<h1>Civic Guide</h1>
+
+<p class="subtitle">
+Smart Citizen Service Portal
+</p>
+
+<button class="mic-btn">🎤</button>
+
+<br>
+
+<button class="speaker-btn">🔊</button>
+
+<div class="voice-text">
+For English, tap 1<br>
+తెలుగు కోసం 2 నొక్కండి<br>
+हिंदी के लिए 3 दबाएं<br>
+தமிழுக்கு 4 அழுத்தவும்
+</div>
+
+<div class="language-grid">
+
+<button class="language-btn">English</button>
+
+<button class="language-btn">తెలుగు</button>
+
+<button class="language-btn">हिन्दी</button>
+
+<button class="language-btn">தமிழ்</button>
+
+</div>
+
+<button class="continue-btn">
+Continue
+</button>
+
+</div>
+
+</body>
+</html>

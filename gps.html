@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live GPS Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">📍 Civic Guard - Live GPS</div>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <h3>Menu</h3>
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="live incident.html">🚨 Incidents</a>
+      <a href="gps.html" class="active">📍 Live GPS</a>
+      <a href="upload.html">📤 Upload</a>
+      <a href="profile.html">👤 Profile</a>
+    </aside>
+
+    <main class="main-panel">
+      <div class="card" style="width:min(100%,700px);margin:0 auto;">
+        <h1>Live GPS Tracker</h1>
+        <div id="status" class="status">Waiting for location…</div>
+
+        <div class="grid">
+          <div class="info">
+            <div class="label">Latitude</div>
+            <div id="lat" class="value">--</div>
+          </div>
+          <div class="info">
+            <div class="label">Longitude</div>
+            <div id="lng" class="value">--</div>
+          </div>
+          <div class="info">
+            <div class="label">Accuracy</div>
+            <div id="accuracy" class="value">--</div>
+          </div>
+          <div class="info">
+            <div class="label">Last Updated</div>
+            <div id="time" class="value">--</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="start" onclick="startTracking()">Start Tracking</button>
+          <button class="stop" onclick="stopTracking()">Stop Tracking</button>
+          <button class="copy" onclick="copyLocation()">Copy Coordinates</button>
+        </div>
+
+        <div class="mapBox">
+          <iframe id="mapFrame" title="Live Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="note">
+          Open this page on a phone or browser with location permission enabled. For best results, use it on <strong>localhost</strong> or over <strong>https</strong>.
+          <br />
+          Open in maps: <a id="mapsLink" href="#" target="_blank">View on Google Maps</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let watchId = null;
+    let lastCoords = null;
+
+    const statusEl = document.getElementById('status');
+    const latEl = document.getElementById('lat');
+    const lngEl = document.getElementById('lng');
+    const accuracyEl = document.getElementById('accuracy');
+    const timeEl = document.getElementById('time');
+    const mapsLinkEl = document.getElementById('mapsLink');
+    const mapFrameEl = document.getElementById('mapFrame');
+
+    function updateUI(position) {
+      const { latitude, longitude, accuracy, timestamp } = position.coords;
+      lastCoords = { latitude, longitude };
+
+      latEl.textContent = latitude.toFixed(6);
+      lngEl.textContent = longitude.toFixed(6);
+      accuracyEl.textContent = `${Math.round(accuracy)} m`;
+      timeEl.textContent = new Date(timestamp).toLocaleTimeString();
+
+      mapsLinkEl.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
+      mapFrameEl.src = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&output=embed`;
+      mapsLinkEl.textContent = 'View on Google Maps';
+      statusEl.textContent = 'Live location active';
+      statusEl.style.background = 'rgba(34, 197, 94, 0.2)';
+      statusEl.style.color = '#bbf7d0';
+    }
+
+    function showError(error) {
+      let message = 'Unable to access location.';
+      if (error.code === 1) message = 'Location permission was denied.';
+      if (error.code === 2) message = 'Location is unavailable right now.';
+      if (error.code === 3) message = 'Location request timed out.';
+
+      statusEl.textContent = message;
+      statusEl.style.background = 'rgba(239, 68, 68, 0.2)';
+      statusEl.style.color = '#fecaca';
+      console.error(error);
+    }
+
+    function startTracking() {
+      if (!navigator.geolocation) {
+        showError({ code: 0 });
+        return;
+      }
+
+      if (watchId !== null) {
+        return;
+      }
+
+      const options = {
+        enableHighAccuracy: true,
+        maximumAge: 1000,
+        timeout: 10000
+      };
+
+      watchId = navigator.geolocation.watchPosition(updateUI, showError, options);
+      statusEl.textContent = 'Requesting location…';
+    }
+
+    function stopTracking() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      statusEl.textContent = 'Tracking stopped';
+      statusEl.style.background = 'rgba(148, 163, 184, 0.2)';
+      statusEl.style.color = '#e2e8f0';
+    }
+
+    async function copyLocation() {
+      if (!lastCoords) {
+        alert('No location available yet.');
+        return;
+      }
+
+      const text = `${lastCoords.latitude}, ${lastCoords.longitude}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = 'Coordinates copied';
+      } catch (err) {
+        alert('Copy failed. Please copy manually.');
+      }
+    }
+
+    window.addEventListener('load', startTracking);
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Guard - Admin Panel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header">Civic Guard - Admin Panel</div>
+
+<div class="dashboard-shell">
+    <aside class="sidebar">
+        <h3>Menu</h3>
+        <a href="dashboard.html" class="active">📊 Dashboard</a>
+        <a href="live incident.html">🚨 Incidents</a>
+        <a href="gps.html">📍 Live GPS</a>
+        <a href="upload.html">📤 Upload</a>
+        <a href="profile.html">👤 Profile</a>
+    </aside>
+
+    <main class="main-panel">
+        <div class="cards">
+            <div class="card">
+                <h3>Total Reports</h3>
+                <p id="totalReports">3</p>
+            </div>
+            <div class="card">
+                <h3>Active Incidents</h3>
+                <p id="activeIncidents">2</p>
+            </div>
+            <div class="card">
+                <h3>Resolved Incidents</h3>
+                <p id="resolvedIncidents">1</p>
+            </div>
+            <div class="card">
+                <h3>Civic Guards Online</h3>
+                <p>5</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Incident</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="reportTable">
+                <tr>
+                    <td>101</td>
+                    <td>Road Accident</td>
+                    <td>MG Road</td>
+                    <td class="status-active">Active</td>
+                    <td><button onclick="resolveIncident(this)">Resolve</button></td>
+                </tr>
+                <tr>
+                    <td>102</td>
+                    <td>Traffic Congestion</td>
+                    <td>Central Junction</td>
+                    <td class="status-active">Active</td>
+                    <td><button onclick="resolveIncident(this)">Resolve</button></td>
+                </tr>
+                <tr>
+                    <td>103</td>
+                    <td>Street Light Failure</td>
+                    <td>Lake View</td>
+                    <td class="status-resolved">Resolved</td>
+                    <td>Completed</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top:24px;">Uploaded Media</h3>
+        <div class="media-grid">
+            <div class="media-card">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Accident scene">
+                <p>Photo • Accident Report • MG Road</p>
+            </div>
+            <div class="media-card">
+                <video controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+                <p>Video • Accident Footage • Central Junction</p>
+            </div>
+            <div class="media-card">
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80" alt="Street light issue">
+                <p>Photo • Street Light Issue • Lake View</p>
+            </div>
+            <div class="media-card">
+                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="Cyber crime illustration">
+                <p>Photo • Cyber Crime Report • Online Fraud</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+function resolveIncident(btn){
+    let row = btn.parentElement.parentElement;
+    let statusCell = row.cells[3];
+
+    if(statusCell.innerText === "Active"){
+        statusCell.innerText = "Resolved";
+        statusCell.className = "status-resolved";
+        btn.parentElement.innerHTML = "Completed";
+
+        // Update counts
+        let active = document.getElementById("activeIncidents");
+        let resolved = document.getElementById("resolvedIncidents");
+
+        active.innerText = parseInt(active.innerText) - 1;
+        resolved.innerText = parseInt(resolved.innerText) + 1;
+    }
+}
+</script>
+
+</body>
+</html>

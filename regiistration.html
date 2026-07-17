@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Guide Registration</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+<div class="language-switcher">
+    <select>
+        <option>🌐 English</option>
+        <option>తెలుగు</option>
+        <option>हिन्दी</option>
+        <option>தமிழ்</option>
+        <option>ಕನ್ನಡ</option>
+        <option>മലയാളം</option>
+    </select>
+</div>
+
+<div class="auth-card">
+    <div class="auth-logo">🏛️</div>
+    <h1 class="auth-title">Civic Guide</h1>
+    <p class="auth-subtitle">Smart Citizen Service Portal</p>
+
+    <h2 style="text-align:center; margin-bottom:16px;">Citizen Registration</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="text" placeholder="Aadhaar Number" maxlength="12" required>
+        <input type="tel" placeholder="Mobile Number" required>
+
+        <div class="otp-section">
+            <input type="text" placeholder="Enter OTP">
+            <button type="button" class="otp-btn">Send OTP</button>
+        </div>
+
+        <textarea placeholder="Enter Address"></textarea>
+        <button type="submit" class="main-btn">Register</button>
+    </form>
+
+    <p class="link-text">
+        Already Registered?
+        <a href="login.html">Login Here</a>
+    </p>
+
+    <p class="security-note">🔒 Secure Aadhaar-Based Registration</p>
+</div>
+
+</body>
+</html>
